@@ -31,7 +31,7 @@ const EntityUploadIds = ({
         title ||
         intl.get('components.uploadIds.title', { entity: entityIdTrans?.toLowerCase() || '' }),
       submittedColTitle: intl.get('components.uploadIds.submittedColTitle', {
-        entity: entityIdTrans,
+        entity: entityIdTrans?.toLowerCase() || '',
       }),
       uploadBtnText:
         title ||
