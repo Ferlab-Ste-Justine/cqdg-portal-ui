@@ -1,4 +1,9 @@
-import { expandBundleColumnKeys, getBundledFieldTitle, withExportJsonPath } from './exportColumns';
+import {
+  expandBundleColumnKeys,
+  getBundledFieldTitle,
+  getExportableHeaders,
+  withExportJsonPath,
+} from './exportColumns';
 
 jest.mock('react-intl-universal', () => ({ get: (key: string) => key }));
 
@@ -56,5 +61,39 @@ describe('getBundledFieldTitle', () => {
 
   it('returns undefined for a field that is not bundled', () => {
     expect(getBundledFieldTitle('study_code')).toBeUndefined();
+  });
+});
+
+// Tests which table columns become columns of the local TSV export.
+// Expected: only visible columns are kept, in header order, and a column flagged
+// `excludeFromExport` (e.g. MONDO Term, HPO Term) is left out even when visible.
+describe('getExportableHeaders', () => {
+  const headers = [
+    { key: 'diagnosis_mondo_display' },
+    { key: 'cancer' },
+    { key: 'mondo_term', excludeFromExport: true },
+  ];
+
+  it('keeps visible columns and drops the ones excluded from the export', () => {
+    const cols = [
+      { key: 'diagnosis_mondo_display', visible: true },
+      { key: 'cancer', visible: true },
+      { key: 'mondo_term', visible: true },
+    ];
+
+    expect(getExportableHeaders(headers, cols)).toEqual([
+      { key: 'diagnosis_mondo_display' },
+      { key: 'cancer' },
+    ]);
+  });
+
+  it('drops hidden columns', () => {
+    const cols = [
+      { key: 'diagnosis_mondo_display', visible: true },
+      { key: 'cancer', visible: false },
+      { key: 'mondo_term', visible: false },
+    ];
+
+    expect(getExportableHeaders(headers, cols)).toEqual([{ key: 'diagnosis_mondo_display' }]);
   });
 });
