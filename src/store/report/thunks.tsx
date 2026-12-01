@@ -19,7 +19,12 @@ import { WrapperApi } from 'services/api/wrapper';
 import { ArrangerColumnStateResults } from 'services/api/wrapper/models';
 import { globalActions } from 'store/global';
 
-import { expandBundleColumnKeys, getBundledFieldTitle, withExportJsonPath } from './exportColumns';
+import {
+  expandBundleColumnKeys,
+  getBundledFieldTitle,
+  getExportableHeaders,
+  withExportJsonPath,
+} from './exportColumns';
 import { TFetchTSVArgs } from './types';
 
 export const SUPPORT_EMAIL = EnvironmentVariables.configFor('SUPPORT_EMAIL') || 'support@cqdg.ca';
@@ -197,8 +202,7 @@ const generateLocalTsvReport = createAsyncThunk<
       args.fileName ?? args.index.toLowerCase()
     }-table-${formattedDate}.tsv`;
 
-    const visibleKeys = (args.cols || []).filter((c) => c.visible).map((c) => c.key);
-    const visibleHeaders = args.headers.filter((h) => visibleKeys.includes(h.key));
+    const visibleHeaders = getExportableHeaders(args.headers, args.cols);
     const visibleTitle = visibleHeaders.map((h) => h.title);
     const visibleRows = (args.rows || []).reduce(
       (rs, r) => [

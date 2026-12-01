@@ -25,6 +25,16 @@ export const withExportJsonPath = <T extends { field: string }>(column: T): T =>
 export const expandBundleColumnKeys = (keys: string[]): string[] =>
   keys.flatMap((key) => TSV_BUNDLE_COLUMNS[key]?.map(({ field }) => field) ?? [key]);
 
+/** Headers of the local TSV export: visible columns, minus those excluded from the export. */
+export const getExportableHeaders = <T extends { key?: unknown; excludeFromExport?: boolean }>(
+  headers: T[],
+  cols: { key: string; visible: boolean }[],
+): T[] => {
+  const visibleKeys = (cols || []).filter((c) => c.visible).map((c) => c.key);
+
+  return headers.filter((h) => visibleKeys.includes(h.key as string) && !h.excludeFromExport);
+};
+
 /** Export header of a field exported in place of a bundle column, if it is one. */
 export const getBundledFieldTitle = (field: string): string | undefined => {
   const bundledField = Object.values(TSV_BUNDLE_COLUMNS)

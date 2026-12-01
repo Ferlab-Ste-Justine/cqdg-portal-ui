@@ -116,6 +116,7 @@ const getPhenotypesColumns = (): IProColumnExport[] => [
     dataIndex: 'name',
     title: intl.get('entities.participant.hpo_term'),
     tooltip: intl.get('entities.participant.hpo_term_tooltip'),
+    excludeFromExport: true,
     render: (name: string) =>
       name ? <ParticipantsPhenotypesCount phenotypeName={name} /> : TABLE_EMPTY_PLACE_HOLDER,
   },

@@ -136,6 +136,7 @@ const getDiagnosesColumns = (): IProColumnExport[] => [
     key: 'mondo_term',
     title: intl.get('entities.participant.mondo_term'),
     tooltip: intl.get('entities.participant.mondo_term_tooltip'),
+    excludeFromExport: true,
     render: (diagnosis: IDiagnoses) => {
       const { diagnosis_mondo_display, diagnosis_mondo_code } = diagnosis;
       return diagnosis_mondo_code && diagnosis_mondo_display ? (
