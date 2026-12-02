@@ -58,8 +58,8 @@ describe('Page Data Exploration (Biospecimens) - Téléverser une liste d\'ident
 
     cy.get('[class*="UploadModal_tablesMessages"]').contains('3 submitted identifiers mapped to 1 unique system identifiers').should('exist');
     cy.get('[data-node-key="matched"]').contains('Matched (2)').should('exist');
-    cy.get('[id*="panel-matched"] thead').contains('Submitted Sample identifiers').should('exist');
-    cy.get('[id*="panel-matched"] thead').contains('Mapped To').should('exist');
+    cy.get('[id*="panel-matched"] thead').contains('Submitted sample identifiers').should('exist');
+    cy.get('[id*="panel-matched"] thead').contains('Mapped to').should('exist');
     cy.get('[id*="panel-matched"] thead').contains('Sample ID').should('exist');
     cy.get('[id*="panel-matched"] thead').contains('Study Code').should('exist');
     cy.get('[id*="panel-matched"] [data-row-key="SR0000084:0"] td').eq(0).contains('SR0000084').should('exist');
@@ -76,8 +76,8 @@ describe('Page Data Exploration (Biospecimens) - Téléverser une liste d\'ident
     cy.get('[data-node-key="unmatched"]').clickAndWait({force: true});
 
     cy.get('[data-node-key="unmatched"]').contains('Unmatched (1)').should('exist');
-    cy.get('[id*="panel-unmatched"] thead').contains('Submitted Sample identifiers').should('exist');
-    cy.get('[id*="panel-unmatched"] thead').contains('Mapped To').should('not.exist');
+    cy.get('[id*="panel-unmatched"] thead').contains('Submitted sample identifiers').should('exist');
+    cy.get('[id*="panel-unmatched"] thead').contains('Mapped to').should('not.exist');
     cy.get('[id*="panel-unmatched"] thead').contains('Sample ID').should('not.exist');
     cy.get('[id*="panel-unmatched"] thead').contains('Study Code').should('not.exist');
     cy.get('[id*="panel-unmatched"] [data-row-key="0"] td').eq(0).contains('unknown').should('exist');
