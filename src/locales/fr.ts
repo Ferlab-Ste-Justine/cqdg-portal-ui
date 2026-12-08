@@ -942,7 +942,7 @@ const fr = {
   layout: {
     main: {
       menu: {
-        analytics: 'Analyse',
+        analytics: 'Analyser',
         dashboard: 'Tableau de bord',
         studies: 'Études',
         programs: 'Programmes',
