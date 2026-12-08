@@ -949,7 +949,7 @@ const en = {
         community: 'Community',
         resources: 'Resources',
         contact: 'Contact',
-        downloadTool: 'Download Tool',
+        downloadTool: 'Download tool',
       },
     },
     user: {
