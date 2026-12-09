@@ -42,6 +42,7 @@ export const generateFilters = ({
   useFilterSelector = false,
   index,
   headerTooltip,
+  noDataInputOption,
 }: {
   queryBuilderId: string;
   aggregations: TAggregations;
@@ -53,6 +54,7 @@ export const generateFilters = ({
   useFilterSelector: boolean;
   index?: string;
   headerTooltip?: boolean;
+  noDataInputOption?: boolean;
 }) =>
   Object.keys(aggregations || []).map((key) => {
     if (key === '__typename') return null;
@@ -68,6 +70,7 @@ export const generateFilters = ({
       filterFooter,
       headerTooltip,
       dictionary: getFacetsDictionary(),
+      noDataInputOption,
     });
 
     const filters = getFilters(aggregations, key);

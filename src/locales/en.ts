@@ -575,6 +575,7 @@ const en = {
         from: 'From',
         to: 'To',
         actualInterval: 'Actual interval',
+        noData: 'No Data',
       },
       messages: {
         empty: 'No values found',
