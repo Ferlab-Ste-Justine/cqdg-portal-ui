@@ -130,7 +130,7 @@ describe('Page Data Exploration (Participants) - Filtrer avec les facettes', () 
 
   it('Race - White', () => {
     setupTest();
-    cy.validateFacetFilter('Race', 'White', 'White', /^(8|9)\d{1}$/);
+    cy.validateFacetFilter('Race', 'White', 'White', /^1[0-1]\d{1}$/);
     cy.validateFacetRank(10, 'Race');
   });
 
