@@ -134,15 +134,21 @@ describe('Page Data Exploration (Participants) - Filtrer avec les facettes', () 
     cy.validateFacetRank(10, 'Race');
   });
 
+  it('Ethnicity - Another Ethnic or Cultural Origin', () => {
+    setupTest();
+    cy.validateFacetFilter('Ethnicity', 'Another Ethnic or Cultural Origin', 'Another Ethnic or Cultural Origin', /^1\d{1}$/);
+    cy.validateFacetRank(11, 'Ethnicity');
+  });
+
   it('Phenotype (Source Text) - Intractable Seizures', () => {
     setupTest();
     cy.validateFacetFilter('Phenotype (Source Text)', 'Intractable seizures', 'Intractable seizures', /^20\d{1}$/);
-    cy.validateFacetRank(11, 'Phenotype (Source Text)');
+    cy.validateFacetRank(12, 'Phenotype (Source Text)');
   });
 
   it('Diagnosis (Source Text) - Intractable Epilepsy', () => {
     setupTest();
     cy.validateFacetFilter('Diagnosis (Source Text)', 'Intractable Epilepsy', 'Intractable Epilepsy', /\d{1}/);
-    cy.validateFacetRank(12, 'Diagnosis (Source Text)');
+    cy.validateFacetRank(13, 'Diagnosis (Source Text)');
   });
 });
