@@ -130,6 +130,7 @@ const getFilterGroups = (type: FilterTypes) => {
               'vital_status',
               'mondo_tagged__age_at_event',
               'race__display',
+              'ethnicity__display',
               'phenotypes_tagged__source_text',
               'diagnoses__diagnosis_source_text',
             ],

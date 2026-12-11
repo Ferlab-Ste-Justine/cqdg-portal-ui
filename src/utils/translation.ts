@@ -399,7 +399,9 @@ export const getFacetsDictionary = () => ({
   },
   sex: intl.get('entities.participant.sex'),
   age_at_recruitment: intl.get('entities.participant.age_at_recruitment'),
-  ethnicity: intl.get('entities.participant.ethnicity'),
+  ethnicity: {
+    display: intl.get('entities.participant.ethnicity'),
+  },
   mondo_tagged: {
     name: intl.get('entities.participant.diagnosis_mondo'),
     source_text: intl.get('entities.participant.diagnosis_source_text'),
