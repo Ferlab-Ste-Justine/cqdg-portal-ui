@@ -82,35 +82,47 @@ describe('Page Data Exploration (Participants) - Colonnes du tableau', () => {
     cy.get('div[class="ant-popover-inner"]')
       .find('div[class="ant-space-item"]').eq(14)
       .contains('Race (Other)').should('exist');
-  
+
+    cy.get('thead[class="ant-table-thead"]')
+      .contains(/^Ethnicity$/).should('not.exist');
+    cy.get('div[class="ant-popover-inner"]')
+      .find('div[class="ant-space-item"]').eq(15)
+      .contains(/^Ethnicity$/).should('exist');
+
+    cy.get('thead[class="ant-table-thead"]')
+      .contains('Ethnicity (Other)').should('not.exist');
+    cy.get('div[class="ant-popover-inner"]')
+      .find('div[class="ant-space-item"]').eq(16)
+      .contains('Ethnicity (Other)').should('exist');
+
     cy.get('thead[class="ant-table-thead"]')
       .contains('Diagnosis (ICD)').should('not.exist');
     cy.get('div[class="ant-popover-inner"]')
-      .find('div[class="ant-space-item"]').eq(15)
+      .find('div[class="ant-space-item"]').eq(17)
       .contains('Diagnosis (ICD)').should('exist');
-  
+
     cy.get('thead[class="ant-table-thead"]')
       .contains('Diagnosis (Source Text)').should('not.exist');
     cy.get('div[class="ant-popover-inner"]')
-      .find('div[class="ant-space-item"]').eq(16)
+      .find('div[class="ant-space-item"]').eq(18)
       .contains('Diagnosis (Source Text)').should('exist');
-  
+
     cy.get('thead[class="ant-table-thead"]')
       .contains('External Participant').should('not.exist');
     cy.get('div[class="ant-popover-inner"]')
-      .find('div[class="ant-space-item"]').eq(17)
+      .find('div[class="ant-space-item"]').eq(19)
       .contains('External Participant').should('exist');
-  
+
     cy.get('thead[class="ant-table-thead"]')
       .contains('Vital Status').should('not.exist');
     cy.get('div[class="ant-popover-inner"]')
-      .find('div[class="ant-space-item"]').eq(18)
+      .find('div[class="ant-space-item"]').eq(20)
       .contains('Vital Status').should('exist');
-  
+
     cy.get('thead[class="ant-table-thead"]')
       .contains('Program').should('not.exist');
     cy.get('div[class="ant-popover-inner"]')
-      .find('div[class="ant-space-item"]').eq(19)
+      .find('div[class="ant-space-item"]').eq(21)
       .contains('Program').should('exist');
   });
 
