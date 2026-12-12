@@ -13,6 +13,7 @@ interface IGenericFiltersProps {
   field: string;
   sqon: any;
   extendedMappingResults: ExtendedMappingResults;
+  noDataInputOption?: boolean;
 }
 
 const GenericFilters = ({
@@ -21,6 +22,7 @@ const GenericFilters = ({
   field,
   sqon,
   extendedMappingResults,
+  noDataInputOption,
 }: IGenericFiltersProps) => {
   const query = AGGREGATION_QUERY(index, [field], extendedMappingResults);
   const results = useGetAggregations({ sqon }, query, index);
@@ -37,6 +39,7 @@ const GenericFilters = ({
           filterFooter: true,
           showSearchInput: true,
           useFilterSelector: true,
+          noDataInputOption,
           index,
         })}
       </Layout>

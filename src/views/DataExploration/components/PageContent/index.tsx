@@ -37,6 +37,7 @@ import {
 
 import { MAX_TITLE_LENGTH, SHARED_FILTER_ID_QUERY_PARAM_KEY } from 'common/constants';
 import GenericFilters from 'components/uiKit/FilterList/GenericFilters';
+import { FilterInfo } from 'components/uiKit/FilterList/types';
 import useQBStateWithSavedFilters from 'hooks/useQBStateWithSavedFilters';
 import { SavedFilterTag } from 'services/api/savedFilter/models';
 import { WrapperApi } from 'services/api/wrapper';
@@ -58,6 +59,7 @@ import {
   mapFilterForParticipant,
   mapFilterForStudies,
 } from 'utils/fieldMapper';
+import { getNoDataOptionValue } from 'utils/filterUtils';
 import { getCurrentUrl } from 'utils/helper';
 import { STATIC_ROUTES } from 'utils/routes';
 import { getFacetsDictionary, getQueryBuilderDictionary } from 'utils/translation';
@@ -92,6 +94,7 @@ interface IPageContentProps {
   biospecimenMapping: IExtendedMappingResults;
   participantMapping: IExtendedMappingResults;
   studyMapping: IExtendedMappingResults;
+  filterGroups: { [type: string]: FilterInfo };
   tabId?: string;
 }
 
@@ -100,6 +103,7 @@ const PageContent = ({
   participantMapping,
   biospecimenMapping,
   studyMapping,
+  filterGroups,
   tabId = TAB_IDS.SUMMARY,
 }: IPageContentProps) => {
   const dispatch = useDispatch<any>();
@@ -275,6 +279,7 @@ const PageContent = ({
             const index = filter.content.index!;
             const field = filter.content.field;
             const { sqon, mapping } = getSqonAndMappingByIndex(index as INDEXES);
+            const noDataInputOption = getNoDataOptionValue(dotToUnderscore(field), filterGroups);
             setSelectedFilterContent(
               <GenericFilters
                 queryBuilderId={DATA_EXPLORATION_QB_ID}
@@ -282,6 +287,7 @@ const PageContent = ({
                 field={dotToUnderscore(field)}
                 sqon={sqon}
                 extendedMappingResults={mapping}
+                noDataInputOption={noDataInputOption}
               />,
             );
           },

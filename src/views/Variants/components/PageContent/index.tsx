@@ -28,6 +28,7 @@ import {
 import { SHARED_FILTER_ID_QUERY_PARAM_KEY } from 'common/constants';
 import LineStyleIcon from 'components/Icons/LineStyleIcon';
 import GenericFilters from 'components/uiKit/FilterList/GenericFilters';
+import { FilterInfo } from 'components/uiKit/FilterList/types';
 import useQBStateWithSavedFilters from 'hooks/useQBStateWithSavedFilters';
 import { SavedFilterTag } from 'services/api/savedFilter/models';
 import { WrapperApi } from 'services/api/wrapper';
@@ -42,6 +43,7 @@ import { useSavedSet } from 'store/savedSet';
 import { useUser } from 'store/user';
 import { getDocUrl } from 'utils/doc';
 import { combineExtendedMappings } from 'utils/fieldMapper';
+import { getNoDataOptionValue } from 'utils/filterUtils';
 import { getCurrentUrl } from 'utils/helper';
 import { getFacetsDictionary, getQueryBuilderDictionary } from 'utils/translation';
 
@@ -58,9 +60,10 @@ const addTagToFilter = (filter: ISavedFilter) => ({
 
 interface IPageContentProps {
   variantMapping: IExtendedMappingResults;
+  filterGroups: { [type: string]: FilterInfo };
 }
 
-const PageContent = ({ variantMapping }: IPageContentProps) => {
+const PageContent = ({ variantMapping, filterGroups }: IPageContentProps) => {
   const dispatch = useDispatch<any>();
   const { userInfo } = useUser();
   const { savedSets } = useSavedSet();
@@ -183,6 +186,7 @@ const PageContent = ({ variantMapping }: IPageContentProps) => {
           onFacetClick: (filter) => {
             const index = filter.content.index!;
             const field = filter.content.field;
+            const noDataInputOption = getNoDataOptionValue(dotToUnderscore(field), filterGroups);
 
             setSelectedFilterContent(
               <GenericFilters
@@ -191,6 +195,7 @@ const PageContent = ({ variantMapping }: IPageContentProps) => {
                 field={dotToUnderscore(field)}
                 sqon={variantResolvedSqon}
                 extendedMappingResults={variantMapping}
+                noDataInputOption={noDataInputOption}
               />,
             );
           },
