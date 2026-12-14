@@ -22,7 +22,7 @@ const TopBanner = () => {
   const dispatch = useDispatch();
 
   const handleSignin = async () => {
-    const url = keycloak.createLoginUrl({
+    const url = await keycloak.createLoginUrl({
       redirectUri: `${window.location.origin}/${
         query.get(REDIRECT_URI_KEY) || STATIC_ROUTES.STUDIES
       }`,

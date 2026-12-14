@@ -21,7 +21,7 @@ const LoginModal = ({ isOpen, onClose, redirectUri }: LoginModalProps) => {
   const query = useQueryParams();
 
   const handleSignin = async () => {
-    const url = keycloak.createLoginUrl({
+    const url = await keycloak.createLoginUrl({
       redirectUri: `${window.location.origin}/${
         redirectUri || query.get(REDIRECT_URI_KEY) || STATIC_ROUTES.DASHBOARD
       }`,
