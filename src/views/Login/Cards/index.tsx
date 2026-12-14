@@ -18,7 +18,7 @@ const Cards = () => {
   const { stats } = useGlobals();
   const { variants = 0 } = stats || {};
   const handleSignin = async () => {
-    const url = keycloak.createLoginUrl({
+    const url = await keycloak.createLoginUrl({
       redirectUri: `${window.location.origin}/${STATIC_ROUTES.VARIANTS}`,
       locale: intl.getInitOptions().currentLocale,
     });

@@ -76,7 +76,7 @@ const PublicHeader = () => {
       query.get(REDIRECT_URI_KEY) ||
       (isStudyPage ? `${currentPathName}${location.search}` : STATIC_ROUTES.STUDIES);
 
-    const url = keycloak.createLoginUrl({
+    const url = await keycloak.createLoginUrl({
       redirectUri: `${window.location.origin}/${redirectPath.replace(/^\/+/, '')}`,
       locale: intl.getInitOptions().currentLocale,
     });

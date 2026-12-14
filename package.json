@@ -54,6 +54,12 @@
     ],
     "!src/cypress/**/*.{ts,tsx}": "echo Ignoring Cypress files"
   },
+  "jest": {
+    "transformIgnorePatterns": [
+      "[/\\\\]node_modules[/\\\\](?!keycloak-js[/\\\\]).+\\.(js|jsx|mjs|cjs|ts|tsx)$",
+      "^.+\\.module\\.(css|sass|scss)$"
+    ]
+  },
   "dependencies": {
     "@ant-design/icons": "^4.8.1",
     "@apollo/client": "^3.7.11",
@@ -79,7 +85,7 @@
     "html-react-parser": "^1.4.4",
     "http-errors": "^1.7.2",
     "jwt-decode": "^3.1.2",
-    "keycloak-js": "^21.1.1",
+    "keycloak-js": "^26.2.5",
     "lodash": "^4.17.21",
     "md5": "^2.3.0",
     "react": "^18.2.0",
