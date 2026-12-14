@@ -49,6 +49,7 @@ import {
   extractIcdTitleAndCode,
   extractMondoTitleAndCode,
   extractPhenotypeTitleAndCode,
+  joinMultiValues,
 } from 'views/DataExploration/utils/helper';
 
 import { TABLE_EMPTY_PLACE_HOLDER } from 'common/constants';
@@ -66,11 +67,6 @@ import { getProTableDictionary } from 'utils/translation';
 import styles from './index.module.css';
 
 const isProgramsEnabled: boolean = EnvVariables.configFor('PROGRAMS_ENABLED') === 'true';
-
-const joinMultiValues = (values?: string | string[] | null): string => {
-  const list = (Array.isArray(values) ? values : [values]).filter((v): v is string => !!v);
-  return list.length ? list.join(', ') : TABLE_EMPTY_PLACE_HOLDER;
-};
 
 export const getDefaultColumns = (): ProColumnType[] => [
   {

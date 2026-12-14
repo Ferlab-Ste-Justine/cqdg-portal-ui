@@ -1,6 +1,14 @@
 import { Typography } from 'antd';
 
+import { TABLE_EMPTY_PLACE_HOLDER } from 'common/constants';
+
 const { Text } = Typography;
+
+// Race and ethnicity values can be a single string or a list: show them all, comma separated.
+export const joinMultiValues = (values?: string | string[] | null): string => {
+  const list = (Array.isArray(values) ? values : [values]).filter((v): v is string => !!v);
+  return list.length ? list.join(', ') : TABLE_EMPTY_PLACE_HOLDER;
+};
 
 const titleAndCodeExtractor = (
   value: string,
