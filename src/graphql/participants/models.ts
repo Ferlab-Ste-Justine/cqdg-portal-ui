@@ -31,6 +31,12 @@ export interface IParticipantResultTree {
   Participant: ArrangerResultsTree<IParticipantEntity>;
 }
 
+export interface IMultiValueCodeDisplay {
+  code?: string | string[] | null;
+  display?: string | string[] | null;
+  another_category?: string | string[] | null;
+}
+
 export interface ICodeDisplayMethod {
   code: string;
   text: string;
@@ -120,9 +126,9 @@ export interface IParticipantEntity {
   age_at_recruitment: string;
   age_of_death: string;
   cause_of_death: string;
-  ethnicity: string;
+  ethnicities: IMultiValueCodeDisplay;
   sex: string;
-  race: ICodeDisplayMethod;
+  race: IMultiValueCodeDisplay;
   gender: ICodeDisplayMethod;
   sex_at_birth: ICodeDisplayMethod;
   is_a_proband: string;

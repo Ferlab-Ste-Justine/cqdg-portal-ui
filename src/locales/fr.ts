@@ -116,6 +116,7 @@ const fr = {
       demographic: 'Démographie',
       population: 'Population',
       ethnicity: 'Ethnicité',
+      ethnicityOther: 'Ethnicité (autre)',
       race: 'Race',
       raceOther: 'Race (autre)',
       age: 'Âge',

@@ -14,7 +14,10 @@ export const GET_PARTICIPANTS = gql`
             age_at_recruitment
             age_of_death
             cause_of_death
-            ethnicity
+            ethnicities {
+              display
+              another_category
+            }
             race {
               display
               another_category

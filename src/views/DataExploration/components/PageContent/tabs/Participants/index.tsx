@@ -27,6 +27,7 @@ import {
   IDiagnoses,
   IIcd,
   IMondoTagged,
+  IMultiValueCodeDisplay,
   IParticipantEntity,
   IPhenotype,
   ITableParticipantEntity,
@@ -65,6 +66,11 @@ import { getProTableDictionary } from 'utils/translation';
 import styles from './index.module.css';
 
 const isProgramsEnabled: boolean = EnvVariables.configFor('PROGRAMS_ENABLED') === 'true';
+
+const joinMultiValues = (values?: string | string[] | null): string => {
+  const list = (Array.isArray(values) ? values : [values]).filter((v): v is string => !!v);
+  return list.length ? list.join(', ') : TABLE_EMPTY_PLACE_HOLDER;
+};
 
 export const getDefaultColumns = (): ProColumnType[] => [
   {
@@ -282,7 +288,7 @@ export const getDefaultColumns = (): ProColumnType[] => [
     dataIndex: 'race',
     defaultHidden: true,
     sorter: { multiple: 1 },
-    render: (value: ICodeDisplayMethod) => value?.display || TABLE_EMPTY_PLACE_HOLDER,
+    render: (value: IMultiValueCodeDisplay) => joinMultiValues(value?.display),
   },
   {
     key: 'race.another_category',
@@ -290,7 +296,23 @@ export const getDefaultColumns = (): ProColumnType[] => [
     dataIndex: 'race',
     defaultHidden: true,
     sorter: { multiple: 1 },
-    render: (value: ICodeDisplayMethod) => value?.another_category || TABLE_EMPTY_PLACE_HOLDER,
+    render: (value: IMultiValueCodeDisplay) => joinMultiValues(value?.another_category),
+  },
+  {
+    key: 'ethnicity.display',
+    title: intl.get('entities.participant.ethnicity'),
+    dataIndex: 'ethnicities',
+    defaultHidden: true,
+    sorter: { multiple: 1 },
+    render: (value: IMultiValueCodeDisplay) => joinMultiValues(value?.display),
+  },
+  {
+    key: 'ethnicity.another_category',
+    title: intl.get('entities.participant.ethnicityOther'),
+    dataIndex: 'ethnicities',
+    defaultHidden: true,
+    sorter: { multiple: 1 },
+    render: (value: IMultiValueCodeDisplay) => joinMultiValues(value?.another_category),
   },
   {
     key: 'icd_tagged.name',
