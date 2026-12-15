@@ -48,15 +48,19 @@ describe('Page d\'un participant - Vérifier les informations affichées', () =>
     cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(2).contains('Another Racial Category').should('exist');
     cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(3).contains('Race (Other)').should('exist');
     cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(3).contains('Fluff').should('exist');
-    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(4).contains('Age at Recruitment').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(4).contains(/^Ethnicity$/).should('exist');
     cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(4).contains('-').should('exist');
-    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(5).contains('Vital Status').should('exist');
-    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(5).contains('Missing - Unknown').should('exist');
-    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(5).find('[class*="ant-tag-red"]').should('exist');
-    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(6).contains('Age at Death').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(5).contains('Ethnicity (Other)').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(5).contains('-').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(6).contains('Age at Recruitment').should('exist');
     cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(6).contains('-').should('exist');
-    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(7).contains('Cause of Death').should('exist');
-    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(7).contains('-').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(7).contains('Vital Status').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(7).contains('Missing - Unknown').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(7).find('[class*="ant-tag-red"]').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(8).contains('Age at Death').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(8).contains('-').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-label"]').eq(9).contains('Cause of Death').should('exist');
+    cy.get('[id="profile"] [class="ant-descriptions-item-content"]').eq(9).contains('-').should('exist');
   });
   
   it('Panneau Family (sans famille)', () => {

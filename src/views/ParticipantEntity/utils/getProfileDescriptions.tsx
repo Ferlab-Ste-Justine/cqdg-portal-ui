@@ -7,7 +7,7 @@ import startCase from 'lodash/startCase';
 
 import { TABLE_EMPTY_PLACE_HOLDER } from 'common/constants';
 
-import { normalizeSexGender } from '../../DataExploration/utils/helper';
+import { joinMultiValues, normalizeSexGender } from '../../DataExploration/utils/helper';
 
 import styles from 'views/FileEntity/index.module.css';
 
@@ -31,11 +31,19 @@ const getProfileDescriptions = (participant?: IParticipantEntity): IEntityDescri
   },
   {
     label: intl.get('entities.participant.race'),
-    value: participant?.race?.display || TABLE_EMPTY_PLACE_HOLDER,
+    value: joinMultiValues(participant?.race?.display),
   },
   {
     label: intl.get('entities.participant.raceOther'),
-    value: participant?.race?.another_category || TABLE_EMPTY_PLACE_HOLDER,
+    value: joinMultiValues(participant?.race?.another_category),
+  },
+  {
+    label: intl.get('entities.participant.ethnicity'),
+    value: joinMultiValues(participant?.ethnicities?.display),
+  },
+  {
+    label: intl.get('entities.participant.ethnicityOther'),
+    value: joinMultiValues(participant?.ethnicities?.another_category),
   },
   {
     label: intl.get('entities.participant.age_at_recruitment'),
