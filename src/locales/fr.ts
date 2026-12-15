@@ -69,7 +69,7 @@ const fr = {
       biospecimen: 'Biospécimen',
       biospecimens: 'Biospécimens',
       sample_type: "Type d'échantillon",
-      biospecimen_tissue_source: 'Tissue',
+      biospecimen_tissue_source: 'Tissu',
       biospecimen_id: 'ID biospécimen',
       age: 'Âge',
       age_biospecimen_collection: 'Âge au prélèvement du biospécimen',
