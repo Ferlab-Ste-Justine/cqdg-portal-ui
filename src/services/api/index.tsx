@@ -1,5 +1,5 @@
 import keycloak from 'auth/keycloak-api/keycloak';
-import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
+import axios, { AxiosError, AxiosRequestConfig, AxiosRequestHeaders, AxiosResponse } from 'axios';
 
 const apiInstance = axios.create();
 
@@ -18,7 +18,7 @@ apiInstance.interceptors.request.use((config) => {
     config.headers = {
       ...(token && { Authorization: `Bearer ${token}` }),
       ...config.headers,
-    };
+    } as AxiosRequestHeaders;
   }
 
   return config;
