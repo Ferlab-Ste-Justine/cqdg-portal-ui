@@ -246,12 +246,23 @@ Cypress.Commands.add('resetColumns', (table_id?: string) => {
   cy.get('[class*="PageContent_title"], [class*="EntityTitle_title_"], [class*="EntityTitleLogo_title_"]').clickAndWait({force: true});
 });
 
+const typeFilterNameInModal = (filterName: string, attemptsLeft: number = 5) => {
+  const inputSelector = '[class="ant-modal-content"]:visible input';
+  cy.get(inputSelector).clear({force: true});
+  cy.get(inputSelector).type(filterName);
+  cy.wait(500);
+  cy.get(inputSelector).invoke('val').then((value) => {
+    if (value !== filterName && attemptsLeft > 1) {
+      typeFilterNameInModal(filterName, attemptsLeft - 1);
+    }
+  });
+  cy.get(inputSelector).should('have.value', filterName);
+};
+
 Cypress.Commands.add('saveFilterAs', (filterName: string) => {
   cy.get('button[class*="Header_iconBtnAction"]').clickAndWait({force: true});
   cy.contains('Save this filter').should('exist');
-  cy.get('[class="ant-modal-content"] input').clear({force: true});
-  cy.get('[class="ant-modal-content"] input').type(filterName);
-  cy.get(`[class="ant-modal-content"] input[value="`+filterName+`"]`).should('exist');
+  typeFilterNameInModal(filterName);
   cy.clickAndIntercept('[class="ant-modal-content"] button[class*="ant-btn-primary"]', 'POST', '**/saved-filters', 1);
 
   cy.get('[id="query-builder-header-tools"] [class*="Header_togglerTitle"]').contains(filterName).should('exist');

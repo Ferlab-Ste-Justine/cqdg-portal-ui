@@ -49,9 +49,11 @@ describe('Page Data Exploration - Filtres', () => {
     cy.get('[data-menu-id*="manage-my-filters"]').clickAndWait({force: true});
     cy.contains('Manage my filters').should('exist');
     cy.get('[class="ant-modal-content"]').contains(/^Cypress_F1$/).parentsUntil('li[class*="ListItemWithActions"]').parent().find('[data-icon="edit"]').clickAndWait({force: true});
-    cy.get('[class="ant-modal-content"] input').clear().type('Cypress_Fedit1');
-    cy.get(`[class="ant-modal-content"] input[value="Cypress_Fedit1"]`).should('exist');
-    cy.clickAndIntercept('[class="ant-modal-content"] button[class*="ant-btn-primary"]', 'PUT', '**/saved-filters/**', 1, 1);
+    cy.get('[class="ant-modal-content"]:visible input').clear().type('Cypress_Fedit1');
+    cy.get(`[class="ant-modal-content"]:visible input[value="Cypress_Fedit1"]`).should('exist');
+    cy.intercept('PUT', '**/saved-filters/**').as('putSavedFilter');
+    cy.get(`[class="ant-modal-content"]:visible input[value="Cypress_Fedit1"]`).parents('[class="ant-modal-content"]').find('button[class*="ant-btn-primary"]').clickAndWait({force: true});
+    cy.wait('@putSavedFilter');
     cy.get('button[class="ant-modal-close"]').invoke('click');
 
     cy.get('[class*="ant-dropdown-menu-item"]').contains(/^Cypress_F1$/).should('not.exist');
