@@ -182,6 +182,13 @@ const getFilterGroups = (type: FilterTypes) => {
 
 const Variants = () => {
   const variantMappingResults = useGetExtendedMappings(INDEXES.VARIANT);
+  const filterGroups = {
+    [FilterTypes.Participant]: getFilterGroups(FilterTypes.Participant),
+    [FilterTypes.Variant]: getFilterGroups(FilterTypes.Variant),
+    [FilterTypes.Gene]: getFilterGroups(FilterTypes.Gene),
+    [FilterTypes.Pathogenicity]: getFilterGroups(FilterTypes.Pathogenicity),
+    [FilterTypes.Frequency]: getFilterGroups(FilterTypes.Frequency),
+  };
   const menuItems: ISidebarMenuItem[] = [
     {
       key: 'category_participant',
@@ -193,7 +200,7 @@ const Variants = () => {
           index={INDEXES.VARIANT}
           queryBuilderId={VARIANT_REPO_QB_ID}
           extendedMappingResults={variantMappingResults}
-          filterInfo={getFilterGroups(FilterTypes.Participant)}
+          filterInfo={filterGroups[FilterTypes.Participant]}
         />
       ),
     },
@@ -207,7 +214,7 @@ const Variants = () => {
           index={INDEXES.VARIANT}
           queryBuilderId={VARIANT_REPO_QB_ID}
           extendedMappingResults={variantMappingResults}
-          filterInfo={getFilterGroups(FilterTypes.Variant)}
+          filterInfo={filterGroups[FilterTypes.Variant]}
         />
       ),
     },
@@ -221,7 +228,7 @@ const Variants = () => {
           index={INDEXES.VARIANT}
           queryBuilderId={VARIANT_REPO_QB_ID}
           extendedMappingResults={variantMappingResults}
-          filterInfo={getFilterGroups(FilterTypes.Gene)}
+          filterInfo={filterGroups[FilterTypes.Gene]}
         />
       ),
     },
@@ -235,7 +242,7 @@ const Variants = () => {
           index={INDEXES.VARIANT}
           queryBuilderId={VARIANT_REPO_QB_ID}
           extendedMappingResults={variantMappingResults}
-          filterInfo={getFilterGroups(FilterTypes.Pathogenicity)}
+          filterInfo={filterGroups[FilterTypes.Pathogenicity]}
         />
       ),
     },
@@ -249,7 +256,7 @@ const Variants = () => {
           index={INDEXES.VARIANT}
           queryBuilderId={VARIANT_REPO_QB_ID}
           extendedMappingResults={variantMappingResults}
-          filterInfo={getFilterGroups(FilterTypes.Frequency)}
+          filterInfo={filterGroups[FilterTypes.Frequency]}
         />
       ),
     },
@@ -259,7 +266,7 @@ const Variants = () => {
     <div className={styles.variantsLayout}>
       <SidebarMenu className={styles.sideMenu} menuItems={menuItems} />
       <ScrollContent id={SCROLL_WRAPPER_ID} className={styles.scrollContent}>
-        <PageContent variantMapping={variantMappingResults} />
+        <PageContent variantMapping={variantMappingResults} filterGroups={filterGroups} />
       </ScrollContent>
     </div>
   );

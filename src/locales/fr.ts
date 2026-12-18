@@ -577,6 +577,7 @@ const fr = {
         from: 'De',
         to: 'A',
         actualInterval: 'Intervalle actuel',
+        noData: 'Aucune valeur',
       },
       messages: {
         empty: 'Aucune valeur trouvée',

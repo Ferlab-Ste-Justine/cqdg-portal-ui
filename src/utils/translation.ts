@@ -125,7 +125,7 @@ export const getFiltersDictionary = (): FiltersDict => ({
     is: intl.get('global.filters.range.is'),
     min: 'min',
     max: 'max',
-    noData: intl.get('api.noData'),
+    noData: intl.get('global.filters.range.noData'),
   },
   checkBox: {
     noData: intl.get('api.noData'),

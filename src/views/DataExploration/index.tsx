@@ -505,6 +505,11 @@ const DataExploration = () => {
           participantMapping={participantMappingResults}
           studyMapping={studyMappingResults}
           biospecimenMapping={biospecimenMappingResults}
+          filterGroups={{
+            [FilterTypes.Participant]: getFilterGroups(FilterTypes.Participant),
+            [FilterTypes.Biospecimen]: getFilterGroups(FilterTypes.Biospecimen),
+            [FilterTypes.Datafiles]: getFilterGroups(FilterTypes.Datafiles),
+          }}
           tabId={tab}
         />
       </ScrollContent>
