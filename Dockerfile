@@ -1,4 +1,4 @@
-FROM node:18.20.4 as build-stage
+FROM node:24.24.0 as build-stage
 
 WORKDIR /app
 
