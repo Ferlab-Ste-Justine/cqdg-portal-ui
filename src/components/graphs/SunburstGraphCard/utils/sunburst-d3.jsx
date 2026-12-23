@@ -126,11 +126,11 @@ const SunburstD3 = (
     Tooltip.style('display', 'block');
     d3.select(this).style('stroke', 'black').style('opacity', 1);
   };
-  const mousemoveTooltip = function (d) {
+  const mousemoveTooltip = function (event, d) {
     if (previewMode) return;
     Tooltip.html(tooltipFormatter(d.data))
-      .style('left', d3.event.offsetX + 25 + 'px')
-      .style('top', d3.event.offsetY + 25 + 'px');
+      .style('left', event.offsetX + 25 + 'px')
+      .style('top', event.offsetY + 25 + 'px');
   };
   const mouseoutTooltip = function () {
     if (previewMode) return;
@@ -140,7 +140,7 @@ const SunburstD3 = (
   path
     .filter((d) => d)
     .style('cursor', (d) => (arcVisible(d.current) ? 'pointer' : 'node'))
-    .on('mouseover', function (p) {
+    .on('mouseover', function (event, p) {
       const data = d3.select(this).datum().current;
       return arcVisible(data) ? onMouseover(p) : () => {};
     })
@@ -152,7 +152,7 @@ const SunburstD3 = (
         mouseoutTooltip();
       }
     })
-    .on('click', function (p) {
+    .on('click', function (event, p) {
       const data = d3.select(this).datum().current;
       Tooltip.style('display', 'none');
       return arcVisible(data) ? clicked(p) : () => {};
@@ -167,7 +167,7 @@ const SunburstD3 = (
     .attr('pointer-events', 'all')
     .attr('text-anchor', 'middle')
     .style('cursor', 'pointer')
-    .on('click', clicked);
+    .on('click', (event, p) => clicked(p));
 
   // center text
   // Only create the node if we have something to display
